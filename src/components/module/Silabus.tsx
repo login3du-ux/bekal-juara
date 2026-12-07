@@ -1,6 +1,7 @@
 import { Link } from 'react-router'
 import { bisaDibaca, pelajaranModul, quizModul } from '../../lib/konten'
 import { ringkasModul, useProgress } from '../../lib/progress'
+import { linkLuar } from '../../lib/tautan'
 import { Ikon } from '../ui/Ikon'
 
 function Titik({ selesai }: { selesai: boolean }) {
@@ -24,9 +25,9 @@ export function Silabus({ modul }: { modul: string }) {
       {pelajaranModul(modul).map((p) => {
         const selesai = !!progress.selesai[p.slug]
         return (
-          <li key={p.slug}>
+          <li key={p.slug} className="flex items-center">
             {bisaDibaca(p) ? (
-              <Link to={`/belajar/${modul}/${p.slug}`} className={`${baris} hover:bg-krem`}>
+              <Link to={`/belajar/${modul}/${p.slug}`} className={`${baris} min-w-0 flex-1 hover:bg-krem`}>
                 <Titik selesai={selesai} />
                 <span className="flex-1 font-semibold">
                   {p.judul}
@@ -35,11 +36,22 @@ export function Silabus({ modul }: { modul: string }) {
                 {p.menit > 0 && <span className="text-base whitespace-nowrap text-redup">{p.menit} menit</span>}
               </Link>
             ) : (
-              <div className={`${baris} text-redup`}>
+              <div className={`${baris} flex-1 text-redup`}>
                 <Titik selesai={false} />
                 <span className="flex-1">{p.judul}</span>
                 <span className="text-base whitespace-nowrap">Segera hadir</span>
               </div>
+            )}
+            {p.pdf && linkLuar(p.pdf) && (
+              <a
+                href={linkLuar(p.pdf)!}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`Buka PDF ${p.judul} di Google Drive`}
+                className="tautan mr-4 inline-flex min-h-11 items-center gap-1.5 text-base whitespace-nowrap"
+              >
+                PDF <Ikon nama="keluar" className="size-4" />
+              </a>
             )}
           </li>
         )

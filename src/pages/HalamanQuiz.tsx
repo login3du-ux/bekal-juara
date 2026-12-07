@@ -24,10 +24,10 @@ function Kosong({ modul }: { modul: Modul }) {
   useSeo(`Quiz ${modul.judul}`, modul.ringkas, true)
   return (
     <Keadaan
-      judul="Quiz modul ini belum tersedia"
+      judul="Quiz materi ini belum tersedia"
       aksi={
         <Link to={`/modul/${modul.slug}`} className={gayaTombol.navy}>
-          Kembali ke modul
+          Kembali ke materi
         </Link>
       }
     >

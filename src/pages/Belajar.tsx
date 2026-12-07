@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Link, useParams } from 'react-router'
 import { BlokIsi } from '../components/lesson/BlokIsi'
+import { PdfDrive } from '../components/lesson/Embed'
 import { Markdown } from '../components/lesson/Markdown'
 import { RuangBelajar } from '../components/lesson/RuangBelajar'
 import { gayaTombol } from '../components/ui/gayaTombol'
@@ -36,11 +37,11 @@ function Kosong({ modul, pelajaran }: { modul: Modul; pelajaran: PelajaranMeta }
       judul={pelajaran.judul}
       aksi={
         <Link to={`/modul/${modul.slug}`} className={gayaTombol.navy}>
-          Lihat silabus modul
+          Lihat daftar modul
         </Link>
       }
     >
-      Materi ini sedang disiapkan tim. Sementara itu, kamu bisa membaca pelajaran lain yang sudah terbit.
+      Modul ini sedang disiapkan tim. Sementara itu, kamu bisa membaca modul lain yang sudah terbit.
     </Keadaan>
   )
 }
@@ -58,12 +59,12 @@ function tetangga(modul: Modul, slug: string) {
       ? { ke: alamat(sesudah), label: 'Berikutnya' }
       : quizModul(modul.slug)
         ? { ke: `/quiz/${modul.slug}`, label: 'Ke quiz' }
-        : { ke: `/modul/${modul.slug}`, label: 'Kembali ke modul' },
+        : { ke: `/modul/${modul.slug}`, label: 'Kembali ke materi' },
   }
 }
 
 function Isi({ modul, pelajaran }: { modul: Modul; pelajaran: PelajaranMeta }) {
-  useSeo(pelajaran.judul, `${pelajaran.judul}. Bagian dari modul ${modul.judul}: ${modul.ringkas}`)
+  useSeo(pelajaran.judul, `${pelajaran.judul}. Bagian dari materi ${modul.judul}: ${modul.ringkas}`)
   const hasil = useMuat(pelajaran.slug, muatIsi)
   const selesai = !!useProgress().selesai[pelajaran.slug]
   const { sebelum, sesudah } = tetangga(modul, pelajaran.slug)
@@ -82,10 +83,16 @@ function Isi({ modul, pelajaran }: { modul: Modul; pelajaran: PelajaranMeta }) {
         </p>
       )}
 
+      {pelajaran.pdf && (
+        <div className="mt-8">
+          <PdfDrive link={pelajaran.pdf} judul={`PDF: ${pelajaran.judul}`} />
+        </div>
+      )}
+
       <div className={`mt-8 ${hasil.keadaan === 'memuat' ? 'min-h-dvh' : ''}`}>
-        {hasil.keadaan === 'memuat' && <p role="status">Memuat materi…</p>}
+        {hasil.keadaan === 'memuat' && <p role="status">Memuat modul…</p>}
         {(hasil.keadaan === 'gagal' || (hasil.keadaan === 'siap' && !hasil.data)) && (
-          <p role="alert">Materi gagal dimuat. Periksa koneksi internetmu, lalu muat ulang halaman ini.</p>
+          <p role="alert">Isi modul gagal dimuat. Periksa koneksi internetmu, lalu muat ulang halaman ini.</p>
         )}
         {hasil.keadaan === 'siap' && hasil.data && (
           <div className="space-y-8">

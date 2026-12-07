@@ -5,7 +5,7 @@ import { KolomCari } from '../ui/KolomCari'
 import { Wordmark } from './Wordmark'
 
 const MENU = [
-  ['/modul', 'Modul'],
+  ['/modul', 'Materi'],
   ['/tentang', 'Tentang'],
 ] as const
 

@@ -12,13 +12,16 @@ const PANDUAN = [
     'Masuk',
     'Buka undangan di emailmu sekali. Setelah itu klik "Masuk ke editor", tulis emailmu, lalu masukkan kode yang dikirim.',
   ],
-  ['Isi', 'Pilih pelajaran, tulis isinya, lalu tambahkan blok: gambar, video, PDF Drive, file, atau kotak tips.'],
-  ['Cek PDF Drive', 'Di Google Drive pilih Bagikan, lalu "Siapa saja yang memiliki link". Tanpa ini, PDF tidak terbuka.'],
-  ['Simpan', 'Ubah status menjadi Review atau Terbit, lalu simpan. Situs diperbarui otomatis beberapa menit kemudian.'],
+  [
+    'Tempel link PDF',
+    'Buka modulnya, tempel link Google Drive, lalu simpan. File di Drive harus "Siapa saja yang memiliki link".',
+  ],
+  ['Tempel link video', 'Buka materinya, tempel link YouTube (boleh unlisted) yang membahas seluruh materi, lalu simpan.'],
+  ['Tunggu terbit', 'Situs diperbarui otomatis beberapa menit setelah disimpan.'],
 ] as const
 
 const TAUTAN = [
-  ['Tambah pelajaran', linkBaru('pelajaran')],
+  ['Tambah modul', linkBaru('pelajaran')],
   ['Tambah quiz', linkBaru('quiz')],
   ['Pengaturan situs', linkSitus],
 ] as const
@@ -49,7 +52,7 @@ function Papan({ judul, link, children }: { judul: string; link?: string; childr
       <h2 className="mb-3 text-xl">
         {link ? (
           <a href={link} target="_blank" rel="noreferrer" className="hover:underline">
-            {judul} <span className="sr-only">(edit modul)</span>
+            {judul} <span className="sr-only">(edit materi)</span>
           </a>
         ) : (
           judul
@@ -85,7 +88,7 @@ export default function Admin() {
         <div>
           <h1 className="text-4xl">Dapur materi</h1>
           <p className="mt-3 text-redup">
-            Papan status untuk tim penyusun. {terbit} dari {semuaPelajaran.length} pelajaran sudah terbit.
+            Papan status untuk tim penyusun. {terbit} dari {semuaPelajaran.length} modul sudah terbit.
           </p>
         </div>
         {editorTersambung ? (
@@ -114,11 +117,17 @@ export default function Admin() {
           return (
             <Papan
               key={m.slug}
-              judul={`Modul ${i + 1}: ${m.judul}`}
+              judul={`Materi ${i + 1}: ${m.judul}`}
               link={editorTersambung ? linkEdit('modul', `${m.slug}.md`) : undefined}
             >
-              {pelajaranModul(m.slug).map((p) => (
-                <Baris key={p.slug} judul={p.judul} status={p.status} link={linkEdit('pelajaran', `${p.slug}.md`)} />
+              <Baris judul="Video pembahasan materi" status={m.video ? 'terbit' : 'kosong'} link={linkEdit('modul', `${m.slug}.md`)} />
+              {pelajaranModul(m.slug).map((p, j) => (
+                <Baris
+                  key={p.slug}
+                  judul={`${j + 1}. ${p.judul}${p.pdf ? ' (PDF terpasang)' : ''}`}
+                  status={p.status}
+                  link={linkEdit('pelajaran', `${p.slug}.md`)}
+                />
               ))}
               {quiz ? (
                 <Baris judul={quiz.judul} status={quiz.status} link={linkEdit('quiz', `${quiz.slug}.json`)} />

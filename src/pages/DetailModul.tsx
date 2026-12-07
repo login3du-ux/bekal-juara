@@ -1,4 +1,5 @@
 import { Link, useParams } from 'react-router'
+import { Video } from '../components/lesson/Embed'
 import { Markdown } from '../components/lesson/Markdown'
 import { Silabus } from '../components/module/Silabus'
 import { DaftarOrang } from '../components/ui/DaftarOrang'
@@ -30,7 +31,7 @@ function Isi({ modul }: { modul: Modul }) {
       <Markdown isi={modul.deskripsi} />
       {modul.tujuan.length > 0 && (
         <div className="kartu self-start p-6">
-          <h2 className="text-xl">Setelah modul ini kamu bisa</h2>
+          <h2 className="text-xl">Setelah materi ini kamu bisa</h2>
           <ul className="mt-4 space-y-3">
             {modul.tujuan.map((t) => (
               <li key={t} className="flex gap-3">
@@ -50,15 +51,15 @@ function Isi({ modul }: { modul: Modul }) {
         <div className="wadah py-12 md:py-16">
           <nav aria-label="Remah roti" className="text-base text-kabut">
             <Link to="/modul" className="hover:underline">
-              Modul
+              Materi
             </Link>{' '}
-            / Modul {nomorModul(modul.slug)}
+            / Materi {nomorModul(modul.slug)}
           </nav>
           <h1 className="mt-4 max-w-3xl text-4xl md:text-5xl">{modul.judul}</h1>
           <p className="mt-4 max-w-2xl text-lg text-kabut">{modul.ringkas}</p>
           <ul className="mt-6 flex flex-wrap gap-x-7 gap-y-2 text-kabut">
             <li className="flex items-center gap-2">
-              <Ikon nama="buku" /> {daftar.length} pelajaran
+              <Ikon nama="buku" /> {daftar.length} modul
             </li>
             <li className="flex items-center gap-2">
               <Ikon nama="jam" /> sekitar {totalMenit(daftar)} menit
@@ -75,12 +76,12 @@ function Isi({ modul }: { modul: Modul }) {
                 {r.tujuan.label}
               </Link>
             ) : (
-              <p className="border-l-2 border-emas pl-4">Materi modul ini sedang disusun tim. Silabusnya sudah bisa dilihat.</p>
+              <p className="border-l-2 border-emas pl-4">Materi ini sedang disusun tim. Daftar modulnya sudah bisa dilihat.</p>
             )}
             {r.sudahMulai && (
               <div className="w-56">
                 <p className="mb-2 text-base">
-                  {r.jumlahSelesai} dari {r.jumlah} pelajaran selesai
+                  {r.jumlahSelesai} dari {r.jumlah} modul selesai
                 </p>
                 <ProgressBar persen={r.persen} label={`Progress ${modul.judul}`} gelap />
               </div>
@@ -88,10 +89,22 @@ function Isi({ modul }: { modul: Modul }) {
           </div>
         </div>
       </div>
+      <section aria-labelledby="judul-video" className="wadah pt-10">
+        <h2 id="judul-video" className="mb-4 text-2xl">
+          Video pembahasan materi
+        </h2>
+        {modul.video ? (
+          <div className="max-w-3xl">
+            <Video key={modul.slug} link={modul.video} judul={`Pembahasan ${modul.judul}`} />
+          </div>
+        ) : (
+          <p className="border-l-2 border-emas pl-4 text-redup">Videonya sedang disiapkan.</p>
+        )}
+      </section>
       <div className="wadah py-8 pb-20">
         <Tab
           key={modul.slug}
-          label="Informasi modul"
+          label="Informasi materi"
           isi={[
             { nama: 'Tentang', panel: tentang },
             { nama: 'Silabus', panel: <Silabus modul={modul.slug} /> },

@@ -48,7 +48,7 @@ export function PemainQuiz({ quiz }: { quiz: Quiz }) {
         </h2>
         <p className="mt-3 max-w-lg text-redup">
           {skor === total
-            ? 'Semua jawabanmu benar. Kamu siap lanjut ke modul berikutnya.'
+            ? 'Semua jawabanmu benar. Kamu siap lanjut ke materi berikutnya.'
             : 'Baca lagi penjelasan soal yang belum tepat, lalu ulangi quiznya kapan saja.'}
           {rekor && rekor.terbaik > skor && ` Skor terbaikmu ${rekor.terbaik} dari ${rekor.total}.`}
         </p>
@@ -57,7 +57,7 @@ export function PemainQuiz({ quiz }: { quiz: Quiz }) {
             Ulangi quiz
           </button>
           <Link to={`/modul/${quiz.modul}`} className={gayaTombol.garis}>
-            Kembali ke modul
+            Kembali ke materi
           </Link>
         </div>
         <h3 className="mt-12 text-xl">Pembahasan</h3>

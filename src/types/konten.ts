@@ -17,6 +17,8 @@ export interface Modul {
   ringkas: string
   /** Teks pendek di cabang issue tree beranda. */
   cabang: string
+  /** Link video YouTube yang membahas keseluruhan materi. */
+  video?: string
   deskripsi: string
   urutan: number
   tujuan: string[]
@@ -32,6 +34,8 @@ export interface PelajaranMeta {
   menit: number
   status: Status
   penulis?: string
+  /** Link PDF modul di Google Drive. */
+  pdf?: string
 }
 
 export type Blok =

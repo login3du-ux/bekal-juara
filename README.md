@@ -11,13 +11,20 @@ Website belajar gratis BCC (Business Case Competition) dan BPC (Business Plan Co
 
 ## Mengisi materi lewat editor
 
-Cara termudah untuk tim. Buka halaman **Admin materi** di footer situs, lalu klik **Masuk ke editor**.
+Susunannya: **Materi** (4 buah) berisi **Modul** (sekitar 5 per materi). Tiap modul punya satu PDF di Google Drive, dan tiap materi punya satu video YouTube.
+
+> Di dalam kode, Materi disimpan di `src/content/modul` dan Modul di `src/content/pelajaran`.
+
+Cara termudah untuk tim: buka halaman **Admin materi** di footer situs, lalu klik **Masuk ke editor** (atau ikon pensil di samping judulnya).
 
 1. Pertama kali: buka undangan di email. Berikutnya cukup tulis emailmu dan masukkan kode yang dikirim.
-2. Pilih **Pelajaran**, lalu pelajaran yang ingin diisi (atau buat baru).
-3. Tulis **Isi pelajaran**. Gambar dan tabel bisa langsung disisipkan.
-4. Tambahkan **Blok tambahan** bila perlu: teks, gambar, video YouTube, PDF Google Drive, file unduhan, kotak tips, atau kotak BPC.
-5. Pilih status, lalu simpan. Situs diperbarui otomatis beberapa menit kemudian.
+2. **PDF modul:** pilih modulnya, tempel link di **Link PDF Google Drive**, lalu simpan.
+3. **Video materi:** pilih materinya, tempel link di **Link video pembahasan**, lalu simpan. Video unlisted bisa dipakai.
+4. Situs diperbarui otomatis beberapa menit kemudian.
+
+Tulisan tambahan dan **Blok tambahan** (gambar, video, file unduhan, kotak tips, kotak BPC) boleh dikosongkan.
+
+Modul yang sudah punya link PDF otomatis tampil, walau statusnya masih Belum diisi.
 
 | Status | Yang dilihat pengunjung |
 | --- | --- |

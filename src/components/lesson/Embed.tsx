@@ -57,17 +57,15 @@ export function PdfDrive({ link, judul }: { link: string; judul: string }) {
     <div className="kartu overflow-hidden">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-3 p-5">
         <Ikon nama="dokumen" className="size-7 text-emas-tua" />
-        <div className="min-w-40 flex-1">
-          <p className="font-semibold">{judul}</p>
-          <a href={href} target="_blank" rel="noreferrer" className="tautan text-base">
-            Buka di tab baru
-          </a>
-        </div>
+        <p className="min-w-40 flex-1 font-semibold">{judul}</p>
         {src && (
           <button type="button" className={gayaTombol.garis} aria-expanded={buka} onClick={() => setBuka(!buka)}>
             {buka ? 'Tutup' : 'Baca di sini'}
           </button>
         )}
+        <a href={href} target="_blank" rel="noreferrer" className={gayaTombol.navy}>
+          {src ? 'Buka di Google Drive' : 'Buka link'} <Ikon nama="keluar" />
+        </a>
       </div>
       {buka && src && <iframe src={src} title={judul} className="h-[75vh] w-full border-t border-garis" />}
     </div>

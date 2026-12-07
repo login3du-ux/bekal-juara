@@ -1,5 +1,6 @@
 ---
 judul: "BCC, BPC, dan cara membaca kasus"
+pdf: "https://drive.google.com/file/d/13guCL2e8xWJxkI8npnX39XusRHubjHww/view"
 modul: analisis-kasus.md
 urutan: 1
 menit: 12

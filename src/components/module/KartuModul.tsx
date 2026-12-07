@@ -7,8 +7,8 @@ import { ProgressBar } from '../ui/ProgressBar'
 
 function keterangan(r: ReturnType<typeof ringkasModul>) {
   if (!r.tersedia) return 'Materi sedang disusun tim'
-  if (r.tuntas) return 'Modul selesai'
-  if (r.sudahMulai) return `${r.jumlahSelesai} dari ${r.jumlah} pelajaran selesai`
+  if (r.tuntas) return 'Materi selesai'
+  if (r.sudahMulai) return `${r.jumlahSelesai} dari ${r.jumlah} modul selesai`
   return null
 }
 
@@ -21,7 +21,7 @@ export function KartuModul({ modul, cocok = [] }: { modul: Modul; cocok?: Pelaja
     <article
       className={`kartu relative flex h-full flex-col p-6 transition-colors hover:border-emas ${r.sudahMulai ? 'border-t-2 border-t-emas' : ''}`}
     >
-      <p className="text-base text-redup">Modul {nomorModul(modul.slug)}</p>
+      <p className="text-base text-redup">Materi {nomorModul(modul.slug)}</p>
       <h3 className="mt-1 text-2xl">
         <Link to={`/modul/${modul.slug}`} className="after:absolute after:inset-0 after:rounded-[0.875rem]">
           {modul.judul}
@@ -37,7 +37,7 @@ export function KartuModul({ modul, cocok = [] }: { modul: Modul; cocok?: Pelaja
       )}
       <p className="mt-auto flex flex-wrap gap-x-5 gap-y-1 text-base text-redup">
         <span className="inline-flex items-center gap-1.5">
-          <Ikon nama="buku" className="size-4.5" /> {daftar.length} pelajaran
+          <Ikon nama="buku" className="size-4.5" /> {daftar.length} modul
         </span>
         <span className="inline-flex items-center gap-1.5">
           <Ikon nama="jam" className="size-4.5" /> sekitar {totalMenit(daftar)} menit

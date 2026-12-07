@@ -15,7 +15,7 @@ export function Footer() {
         </div>
         <nav aria-label="Footer" className="flex flex-wrap gap-x-8 gap-y-2">
           <Link className="hover:underline" to="/modul">
-            Modul
+            Materi
           </Link>
           <Link className="hover:underline" to="/tentang">
             Tentang

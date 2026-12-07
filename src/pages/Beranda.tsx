@@ -10,7 +10,7 @@ import { ringkasModul, useProgress } from '../lib/progress'
 import { useSeo } from '../lib/useSeo'
 
 const ALASAN = [
-  ['Langsung bisa dipakai', 'Contoh kasus, template, dan quiz di tiap modul, supaya yang dibaca bisa langsung dilatih.'],
+  ['Langsung bisa dipakai', 'Contoh kasus, template, dan quiz di tiap materi, supaya yang dibaca bisa langsung dilatih.'],
   ['Mulai dari nol', 'Setiap istilah dijelaskan. Tidak perlu latar belakang bisnis atau pengalaman lomba.'],
   ['Tanpa akun, tanpa iklan', 'Buka dan belajar. Progress tersimpan di browser kamu sendiri, tidak dilacak siapa pun.'],
 ] as const
@@ -36,7 +36,7 @@ export default function Beranda() {
                 {berjalan ? 'Lanjutkan belajar' : 'Mulai Belajar'}
               </Link>
               <Link to="/modul" className="tautan inline-flex min-h-11 items-center hover:decoration-krem">
-                Lihat semua modul
+                Lihat semua materi
               </Link>
             </div>
           </div>

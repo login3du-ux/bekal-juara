@@ -12,7 +12,7 @@ export default function TidakDitemukan() {
         aksi={
           <>
             <Link to="/modul" className={gayaTombol.navy}>
-              Lihat semua modul
+              Lihat semua materi
             </Link>
             <Link to="/" className={gayaTombol.garis}>
               Ke beranda

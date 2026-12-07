@@ -30,7 +30,7 @@ export function KolomCari({ label, nilai, onUbah, onKirim, className = '' }: Pro
         type="search"
         value={nilai}
         onChange={(e) => onUbah(e.target.value)}
-        placeholder="Cari pelajaran"
+        placeholder="Cari modul"
         className="min-h-11 w-full rounded-lg border border-garis-input bg-white py-2 pr-3 pl-10 text-base placeholder:text-redup"
       />
     </form>

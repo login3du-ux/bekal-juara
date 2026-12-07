@@ -22,7 +22,7 @@ export default function Tentang() {
             ditanya.
           </p>
           <p>
-            {situs.nama} mengumpulkan pelajaran itu di satu tempat, dalam bahasa yang mudah diikuti, untuk siapa saja. Tidak
+            {situs.nama} mengumpulkan ilmu itu di satu tempat, dalam bahasa yang mudah diikuti, untuk siapa saja. Tidak
             ada biaya, akun, iklan, atau pelacakan.
           </p>
         </div>

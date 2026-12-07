@@ -14,13 +14,13 @@ export function RuangBelajar({ modul, aktif, children }: { modul: Modul; aktif: 
       <div className="latar-navy sticky top-16 z-20 bg-navy text-krem">
         <div className="wadah flex min-h-13 items-center gap-5">
           <Link to={`/modul/${modul.slug}`} className="min-w-0 flex-1 truncate font-serif hover:underline">
-            Modul {nomorModul(modul.slug)}: {modul.judul}
+            Materi {nomorModul(modul.slug)}: {modul.judul}
           </Link>
           <span className="text-base" aria-hidden="true">
             {persen}%
           </span>
           <div className="w-20 sm:w-40">
-            <ProgressBar persen={persen} label="Progress modul" gelap />
+            <ProgressBar persen={persen} label="Progress materi" gelap />
           </div>
         </div>
       </div>

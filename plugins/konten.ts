@@ -177,6 +177,7 @@ function bacaModul(mentah: string, slug: string): Modul {
     judul: wajib(fm, 'judul'),
     ringkas: wajib(fm, 'ringkas'),
     cabang: teks(fm.cabang) || wajib(fm, 'judul'),
+    video: teks(fm.video) || undefined,
     deskripsi: isi,
     urutan: angka(fm.urutan, 99),
     tujuan: Array.isArray(fm.tujuan) ? fm.tujuan.map(teks).filter(Boolean) : [],
@@ -191,6 +192,8 @@ function bacaModul(mentah: string, slug: string): Modul {
 
 function bacaPelajaran(mentah: string, slug: string): { meta: PelajaranMeta; isi: IsiPelajaran } {
   const { fm, isi } = pisahFrontmatter(mentah)
+  const pdf = teks(fm.pdf)
+  const status = bacaStatus(fm.status)
   const blok = larik(fm.blok)
     .map(bacaBlok)
     .filter((b) => b !== null)
@@ -201,8 +204,10 @@ function bacaPelajaran(mentah: string, slug: string): { meta: PelajaranMeta; isi
       modul: bacaSlugModul(fm),
       urutan: angka(fm.urutan, 99),
       menit: angka(fm.menit, 0),
-      status: bacaStatus(fm.status),
+      // Link PDF sudah ditempel berarti modul siap dibaca, walau statusnya lupa diganti.
+      status: status === 'kosong' && /^https?:\/\//.test(pdf) ? 'terbit' : status,
       penulis: teks(fm.penulis) || undefined,
+      pdf: pdf || undefined,
     },
     isi: { isi, blok },
   }

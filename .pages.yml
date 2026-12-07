@@ -25,8 +25,8 @@ settings:
 
 content:
   - name: pelajaran
-    label: Pelajaran
-    description: Satu entri untuk satu pelajaran.
+    label: Modul
+    description: Satu entri untuk satu modul. Cukup tempel link PDF, lalu simpan.
     type: collection
     path: src/content/pelajaran
     format: yaml-frontmatter
@@ -42,11 +42,15 @@ content:
         order: asc
     fields:
       - name: judul
-        label: Judul pelajaran
+        label: Judul modul
         type: string
         required: true
+      - name: pdf
+        label: Link PDF Google Drive
+        description: "Di Drive: Bagikan, pilih Siapa saja yang memiliki link, lalu salin linknya ke sini."
+        type: string
       - name: modul
-        label: Modul
+        label: Materi
         type: reference
         required: true
         options:
@@ -54,7 +58,7 @@ content:
           value: "{name}"
           label: "{judul}"
       - name: urutan
-        label: Urutan di dalam modul
+        label: Urutan di dalam materi
         description: "1 tampil paling atas."
         type: number
         required: true
@@ -81,8 +85,8 @@ content:
         label: Penulis
         type: string
       - name: body
-        label: Isi pelajaran
-        description: Tulisan utama. Gambar bisa langsung disisipkan di sini.
+        label: Tulisan tambahan (boleh kosong)
+        description: Tampil di bawah PDF. Gambar bisa langsung disisipkan di sini.
         type: rich-text
         options:
           format: markdown
@@ -90,7 +94,7 @@ content:
           media: gambar
       - name: blok
         label: Blok tambahan
-        description: Tampil berurutan setelah isi pelajaran. Seret untuk mengubah urutan.
+        description: Boleh kosong. Tampil berurutan setelah tulisan. Seret untuk mengubah urutan.
         type: block
         blockKey: jenis
         list:
@@ -182,7 +186,7 @@ content:
 
   - name: quiz
     label: Quiz
-    description: Satu quiz untuk satu modul.
+    description: Satu quiz untuk satu materi.
     type: collection
     path: src/content/quiz
     format: json
@@ -198,7 +202,7 @@ content:
         type: string
         required: true
       - name: modul
-        label: Modul
+        label: Materi
         type: reference
         required: true
         options:
@@ -253,11 +257,12 @@ content:
             required: true
 
   - name: modul
-    label: Modul
+    label: Materi
+    description: Tempel link video pembahasan di sini.
     type: collection
     path: src/content/modul
     format: yaml-frontmatter
-    # Nama file modul dipakai pelajaran dan quiz, jadi jangan diganti.
+    # Nama file materi dipakai modul dan quiz, jadi jangan diganti.
     operations:
       rename: false
       delete: false
@@ -273,9 +278,13 @@ content:
         order: asc
     fields:
       - name: judul
-        label: Judul modul
+        label: Judul materi
         type: string
         required: true
+      - name: video
+        label: Link video pembahasan (YouTube)
+        description: Satu video untuk seluruh materi. Video unlisted bisa dipakai.
+        type: string
       - name: ringkas
         label: Ringkasan satu kalimat
         type: text
@@ -289,7 +298,7 @@ content:
         type: number
         required: true
       - name: tujuan
-        label: Setelah modul ini kamu bisa
+        label: Setelah materi ini kamu bisa
         type: string
         list: true
       - name: penyusun
@@ -308,7 +317,7 @@ content:
             label: Bio singkat
             type: text
       - name: faq
-        label: FAQ modul
+        label: FAQ materi
         type: object
         list: true
         fields:
@@ -321,7 +330,7 @@ content:
             type: text
             required: true
       - name: body
-        label: Deskripsi modul
+        label: Deskripsi materi
         type: rich-text
         options:
           format: markdown

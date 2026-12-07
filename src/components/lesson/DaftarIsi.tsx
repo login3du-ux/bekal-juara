@@ -32,21 +32,29 @@ export function DaftarIsi({ modul, aktif }: Props) {
   const quiz = quizModul(modul.slug)
 
   return (
-    <nav aria-label="Daftar pelajaran" className="kartu overflow-hidden lg:sticky lg:top-36">
+    <nav aria-label="Daftar modul" className="kartu overflow-hidden lg:sticky lg:top-36">
       <button
         type="button"
         aria-expanded={buka}
-        aria-controls="daftar-pelajaran"
+        aria-controls="daftar-isi"
         onClick={() => setBuka(!buka)}
         className="flex min-h-12 w-full items-center justify-between gap-3 px-4 text-left font-semibold lg:hidden"
       >
-        Daftar pelajaran
+        Daftar modul
         <Ikon nama="bawah" className={`size-5 transition-transform ${buka ? 'rotate-180' : ''}`} />
       </button>
       <ol
-        id="daftar-pelajaran"
+        id="daftar-isi"
         className={`${buka ? 'block' : 'hidden'} border-t border-garis py-2 lg:block lg:max-h-[calc(100dvh-11rem)] lg:overflow-y-auto lg:border-t-0`}
       >
+        {modul.video && (
+          <li>
+            <Link to={`/modul/${modul.slug}`} className={`${kelas(false)} hover:bg-krem`}>
+              <Ikon nama="putar" className="size-5 text-emas-tua" />
+              Video pembahasan materi
+            </Link>
+          </li>
+        )}
         {daftar.map((p) => {
           const selesai = !!progress.selesai[p.slug]
           return (
