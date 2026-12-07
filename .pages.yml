@@ -1,0 +1,423 @@
+# Formulir editor materi (Pages CMS, https://pagescms.org).
+# File ini hanya bisa diubah pemilik repo, bukan admin materi.
+
+media:
+  - name: gambar
+    label: Gambar
+    input: public/media/gambar
+    output: /media/gambar
+    extensions: [webp, jpg, jpeg, png, svg]
+    rename: safe
+  - name: file
+    label: File unduhan
+    input: public/media/file
+    output: /media/file
+    extensions: [pdf, docx, pptx, xlsx, csv, txt, zip]
+    rename: safe
+
+settings:
+  content:
+    # Data yang tidak ada di formulir tetap disimpan.
+    merge: true
+  commit:
+    # Email admin tidak ikut tercatat di repo publik.
+    identity: app
+
+content:
+  - name: pelajaran
+    label: Pelajaran
+    description: Satu entri untuk satu pelajaran.
+    type: collection
+    path: src/content/pelajaran
+    format: yaml-frontmatter
+    filename:
+      template: "{primary}.md"
+      field: create
+    view:
+      primary: judul
+      fields: [judul, modul, urutan, status]
+      sort: [modul, urutan, judul, status]
+      default:
+        sort: modul
+        order: asc
+    fields:
+      - name: judul
+        label: Judul pelajaran
+        type: string
+        required: true
+      - name: modul
+        label: Modul
+        type: reference
+        required: true
+        options:
+          collection: modul
+          value: "{name}"
+          label: "{judul}"
+      - name: urutan
+        label: Urutan di dalam modul
+        description: "1 tampil paling atas."
+        type: number
+        required: true
+        default: 1
+      - name: menit
+        label: Perkiraan waktu (menit)
+        type: number
+        default: 10
+      - name: status
+        label: Status
+        description: "Belum diisi = tampil sebagai Segera hadir. Review = tampil dengan label draf."
+        type: select
+        required: true
+        default: kosong
+        options:
+          values:
+            - name: kosong
+              label: Belum diisi
+            - name: review
+              label: Review
+            - name: terbit
+              label: Terbit
+      - name: penulis
+        label: Penulis
+        type: string
+      - name: body
+        label: Isi pelajaran
+        description: Tulisan utama. Gambar bisa langsung disisipkan di sini.
+        type: rich-text
+        options:
+          format: markdown
+          switcher: true
+          media: gambar
+      - name: blok
+        label: Blok tambahan
+        description: Tampil berurutan setelah isi pelajaran. Seret untuk mengubah urutan.
+        type: block
+        blockKey: jenis
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{index}. {jenis} {judul}"
+        blocks:
+          - name: teks
+            label: Teks
+            fields:
+              - name: isi
+                label: Tulisan
+                type: rich-text
+                options:
+                  format: markdown
+                  switcher: true
+                  media: gambar
+          - name: gambar
+            label: Gambar
+            fields:
+              - name: gambar
+                label: File gambar
+                description: "Sebaiknya WebP atau JPG di bawah 500 KB."
+                type: image
+                options:
+                  media: gambar
+              - name: alt
+                label: Teks alternatif
+                description: Jelaskan isi gambar untuk pengguna pembaca layar.
+                type: string
+                required: true
+              - name: keterangan
+                label: Keterangan di bawah gambar
+                type: string
+          - name: video
+            label: Video YouTube
+            fields:
+              - name: judul
+                label: Judul video
+                type: string
+              - name: link
+                label: Link YouTube
+                type: string
+                required: true
+          - name: pdf_drive
+            label: PDF Google Drive
+            fields:
+              - name: judul
+                label: Judul dokumen
+                type: string
+                required: true
+              - name: link
+                label: Link Google Drive
+                description: "Di Drive: Bagikan, lalu pilih Siapa saja yang memiliki link."
+                type: string
+                required: true
+          - name: file
+            label: File unduhan
+            fields:
+              - name: judul
+                label: Judul
+                type: string
+                required: true
+              - name: file
+                label: File
+                type: file
+                options:
+                  media: file
+              - name: keterangan
+                label: Keterangan
+                type: string
+          - name: tips
+            label: Kotak tips
+            fields:
+              - name: judul
+                label: Judul kotak
+                type: string
+              - name: isi
+                label: Isi
+                type: text
+                required: true
+          - name: bpc
+            label: Kotak Kalau kamu ikut BPC
+            fields:
+              - name: isi
+                label: Isi
+                type: text
+                required: true
+
+  - name: quiz
+    label: Quiz
+    description: Satu quiz untuk satu modul.
+    type: collection
+    path: src/content/quiz
+    format: json
+    filename:
+      template: "{primary}.json"
+      field: create
+    view:
+      primary: judul
+      fields: [judul, modul, status]
+    fields:
+      - name: judul
+        label: Judul quiz
+        type: string
+        required: true
+      - name: modul
+        label: Modul
+        type: reference
+        required: true
+        options:
+          collection: modul
+          value: "{name}"
+          label: "{judul}"
+      - name: status
+        label: Status
+        type: select
+        required: true
+        default: kosong
+        options:
+          values:
+            - name: kosong
+              label: Belum diisi
+            - name: review
+              label: Review
+            - name: terbit
+              label: Terbit
+      - name: soal
+        label: Soal
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{index}. {pertanyaan}"
+        fields:
+          - name: pertanyaan
+            label: Pertanyaan
+            type: text
+            required: true
+          - name: pilihan
+            label: Pilihan jawaban
+            description: Minimal 2 pilihan, dan tepat 1 yang benar.
+            type: object
+            list:
+              min: 2
+              max: 6
+              collapsible: false
+            fields:
+              - name: teks
+                label: Pilihan
+                type: string
+                required: true
+              - name: benar
+                label: Ini jawaban yang benar
+                type: boolean
+                default: false
+          - name: penjelasan
+            label: Penjelasan jawaban
+            type: text
+            required: true
+
+  - name: modul
+    label: Modul
+    type: collection
+    path: src/content/modul
+    format: yaml-frontmatter
+    # Nama file modul dipakai pelajaran dan quiz, jadi jangan diganti.
+    operations:
+      rename: false
+      delete: false
+    filename:
+      template: "{primary}.md"
+      field: create
+    view:
+      primary: judul
+      fields: [judul, urutan]
+      sort: [urutan, judul]
+      default:
+        sort: urutan
+        order: asc
+    fields:
+      - name: judul
+        label: Judul modul
+        type: string
+        required: true
+      - name: ringkas
+        label: Ringkasan satu kalimat
+        type: text
+        required: true
+      - name: cabang
+        label: Teks pendek di beranda
+        description: "Muncul di cabang issue tree, misalnya: Pahami kasusnya."
+        type: string
+      - name: urutan
+        label: Urutan
+        type: number
+        required: true
+      - name: tujuan
+        label: Setelah modul ini kamu bisa
+        type: string
+        list: true
+      - name: penyusun
+        label: Penyusun
+        type: object
+        list: true
+        fields:
+          - name: nama
+            label: Nama
+            type: string
+            required: true
+          - name: peran
+            label: Peran
+            type: string
+          - name: bio
+            label: Bio singkat
+            type: text
+      - name: faq
+        label: FAQ modul
+        type: object
+        list: true
+        fields:
+          - name: tanya
+            label: Pertanyaan
+            type: string
+            required: true
+          - name: jawab
+            label: Jawaban
+            type: text
+            required: true
+      - name: body
+        label: Deskripsi modul
+        type: rich-text
+        options:
+          format: markdown
+          switcher: true
+          media: gambar
+
+  - name: situs
+    label: Pengaturan situs
+    description: Nama, tim, mentor, kontak, FAQ, dan section nilai.
+    type: file
+    path: src/content/situs.json
+    format: json
+    fields:
+      - name: nama
+        label: Nama website
+        type: string
+        required: true
+      - name: tagline
+        label: Tagline
+        type: string
+        required: true
+      - name: deskripsi
+        label: Deskripsi untuk mesin pencari
+        type: text
+      - name: tim
+        label: Tim penyusun
+        type: object
+        list: true
+        fields:
+          - name: nama
+            label: Nama
+            type: string
+            required: true
+          - name: peran
+            label: Peran
+            type: string
+          - name: bio
+            label: Bio singkat
+            type: text
+      - name: mentor
+        label: Mentor
+        type: object
+        list: true
+        fields:
+          - name: nama
+            label: Nama
+            type: string
+            required: true
+          - name: peran
+            label: Peran
+            type: string
+          - name: bio
+            label: Bio singkat
+            type: text
+      - name: kontak
+        label: Kontak
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: Nama kontak
+            description: "Misalnya: Instagram atau Email"
+            type: string
+            required: true
+          - name: link
+            label: Link
+            description: "https://... atau mailto:nama@contoh.com"
+            type: string
+            required: true
+      - name: faq
+        label: FAQ
+        type: object
+        list: true
+        fields:
+          - name: tanya
+            label: Pertanyaan
+            type: string
+            required: true
+          - name: jawab
+            label: Jawaban
+            type: text
+            required: true
+      - name: nilai
+        label: Section nilai Islami
+        description: Isi dalil hanya dari sumber yang sudah diverifikasi.
+        type: object
+        fields:
+          - name: judul
+            label: Judul
+            type: string
+          - name: isi
+            label: Isi
+            type: text
+          - name: dalil
+            label: Dalil
+            type: text
+          - name: sumber
+            label: Sumber dalil
+            type: string

@@ -1,0 +1,57 @@
+{
+  "modul": "analisis-kasus.md",
+  "judul": "Quiz Modul 1",
+  "status": "review",
+  "soal": [
+    {
+      "pertanyaan": "Panitia memberi dokumen tentang sebuah perusahaan dan meminta rekomendasi. Lomba apa ini?",
+      "pilihan": [
+        { "teks": "BPC, karena ada perusahaannya", "benar": false },
+        { "teks": "BCC, karena kasusnya sudah disediakan", "benar": true },
+        { "teks": "BPC, karena butuh rencana usaha baru", "benar": false },
+        { "teks": "Bukan keduanya", "benar": false }
+      ],
+      "penjelasan": "Di BCC kasusnya disediakan dan timmu menyusun solusi. Di BPC timmu yang membawa ide usaha."
+    },
+    {
+      "pertanyaan": "Apa tujuan putaran pertama saat membaca kasus?",
+      "pilihan": [
+        { "teks": "Menghitung semua angka di lampiran", "benar": false },
+        { "teks": "Langsung memilih solusi", "benar": false },
+        { "teks": "Mengenali situasi dan apa yang diminta", "benar": true },
+        { "teks": "Membuat kerangka slide", "benar": false }
+      ],
+      "penjelasan": "Putaran pertama dibaca cepat untuk mengenali perusahaan, permintaan, dan apa yang berubah. Detail dikumpulkan di putaran kedua."
+    },
+    {
+      "pertanyaan": "Di kasus tertulis: \"Manajer yakin penjualan turun karena harga terlalu mahal.\" Ini termasuk apa?",
+      "pilihan": [
+        { "teks": "Fakta, karena diucapkan manajer", "benar": false },
+        { "teks": "Opini yang masih perlu diuji", "benar": true },
+        { "teks": "Akar penyebab", "benar": false },
+        { "teks": "Problem statement", "benar": false }
+      ],
+      "penjelasan": "Pendapat tokoh di dalam kasus belum tentu benar. Catat sebagai opini, lalu cari data yang mendukung atau membantahnya."
+    },
+    {
+      "pertanyaan": "Pembeli naik 15% tetapi laba turun 10%. Langkah mana yang paling masuk akal berikutnya?",
+      "pilihan": [
+        { "teks": "Membuat promosi supaya pembeli makin banyak", "benar": false },
+        { "teks": "Menutup kedai yang paling sepi", "benar": false },
+        { "teks": "Memeriksa biaya dan laba per transaksi", "benar": true },
+        { "teks": "Mengabaikan laba karena pembeli naik", "benar": false }
+      ],
+      "penjelasan": "Pembeli bertambah sementara laba turun, jadi periksa dulu apa yang terjadi pada biaya dan laba per transaksi sebelum memilih solusi."
+    },
+    {
+      "pertanyaan": "Mana problem statement yang paling tajam?",
+      "pilihan": [
+        { "teks": "Penjualan perusahaan jelek.", "benar": false },
+        { "teks": "Perusahaan harus memakai media sosial.", "benar": false },
+        { "teks": "Pembelian ulang di kota A turun 20% sejak Maret, padahal pembeli baru tetap stabil.", "benar": true },
+        { "teks": "Bagaimana caranya supaya perusahaan sukses?", "benar": false }
+      ],
+      "penjelasan": "Kalimat itu menyebut apa yang terjadi, seberapa besar, di mana, dan sejak kapan. Pilihan kedua sudah berupa solusi, bukan masalah."
+    }
+  ]
+}

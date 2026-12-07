@@ -1,0 +1,42 @@
+{
+  "nama": "Bekal Juara",
+  "tagline": "Belajar menang BCC dan BPC ala anak ITB, gratis untuk semua",
+  "deskripsi": "Belajar Business Case Competition dan Business Plan Competition dari nol: analisis kasus, framework, deck, dan strategi tim. Gratis, tanpa akun, tanpa iklan.",
+  "tim": [
+    { "nama": "[TODO: nama anggota 1]", "peran": "[TODO: peran]", "bio": "" },
+    { "nama": "[TODO: nama anggota 2]", "peran": "[TODO: peran]", "bio": "" },
+    { "nama": "[TODO: nama anggota 3]", "peran": "[TODO: peran]", "bio": "" }
+  ],
+  "mentor": [
+    { "nama": "[TODO: nama mentor]", "peran": "[TODO: pengalaman lomba yang bisa dibuktikan]", "bio": "" }
+  ],
+  "kontak": [],
+  "faq": [
+    {
+      "tanya": "Apa bedanya BCC dan BPC?",
+      "jawab": "Di BCC (Business Case Competition) panitia memberi kasus dan timmu menyusun solusinya. Di BPC (Business Plan Competition) timmu membawa ide usaha sendiri dan membuktikan bahwa ide itu layak."
+    },
+    {
+      "tanya": "Harus anak ITB dulu?",
+      "jawab": "Tidak. Materinya disusun mahasiswa ITB, tetapi terbuka untuk siapa saja, termasuk anak SMA dan mahasiswa dari jurusan non-bisnis."
+    },
+    {
+      "tanya": "Apakah benar-benar gratis?",
+      "jawab": "Ya. Tidak ada pembayaran, iklan, atau bagian yang dikunci. Kamu juga tidak perlu membuat akun."
+    },
+    {
+      "tanya": "Progress belajarku disimpan di mana?",
+      "jawab": "Di browser kamu sendiri, jadi tidak dikirim ke mana pun. Kalau kamu ganti perangkat atau menghapus data browser, progressnya mulai dari awal lagi."
+    },
+    {
+      "tanya": "Mulai dari modul yang mana?",
+      "jawab": "Kalau baru pertama kali ikut lomba, mulai dari Modul 1. Kalau sudah pernah, langsung saja ke modul yang paling kamu butuhkan."
+    }
+  ],
+  "nilai": {
+    "judul": "Ilmu yang dibagikan tidak berkurang",
+    "isi": "Proyek ini lahir dari Tugas Besar Agama Islam ITB. Kami ingin ilmu tentang lomba, yang biasanya hanya beredar di lingkaran senior dan teman dekat, bisa dipelajari siapa saja. Semoga menjadi ilmu yang bermanfaat dan bernilai amal.",
+    "dalil": "[TODO: isi dalil terverifikasi]",
+    "sumber": "[TODO: sumber dalil]"
+  }
+}
