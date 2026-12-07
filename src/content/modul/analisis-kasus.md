@@ -3,6 +3,7 @@ judul: "How to Analyze the Case"
 ringkas: "Baca kasus dengan tenang, temukan masalah inti, lalu cari akar penyebabnya."
 cabang: "Pahami kasusnya"
 urutan: 1
+video: "https://www.youtube.com/watch?v=8CEXn0xjihA"
 tujuan:
   - "Membaca kasus bisnis tanpa tersesat di detail"
   - "Membedakan gejala, masalah inti, dan akar penyebab"

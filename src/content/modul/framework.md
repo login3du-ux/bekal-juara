@@ -3,6 +3,7 @@ judul: "Framework"
 ringkas: "Kapan SWOT, Porter, dan issue tree membantu, dan kapan justru menghambat."
 cabang: "Pilih framework"
 urutan: 2
+video: "https://youtu.be/gTBjOIk5rJc"
 tujuan:
   - "Memilih framework sesuai pertanyaan yang ingin dijawab"
   - "Memakai SWOT, Porter, dan 5W1H seperlunya"
